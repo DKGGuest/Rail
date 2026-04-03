@@ -9,6 +9,7 @@ import {
 } from "@ant-design/icons";
 import SubHeader from '../../../components/DKG_SubHeader'
 import CustomDatePicker from '../../../components/DKG_CustomDatePicker'
+import QuickAccess from '../../../components/DKG_QuickAccess'
 
 const NewWeldingReport = () => {
   const columns = [
@@ -131,7 +132,8 @@ const NewWeldingReport = () => {
     setFilter((prev) => ({ ...prev, [fieldName]: value }));
   };
   return (
-    <div className="flex flex-col gap-4 md:gap-2 bg-white p-4 w-full md:w-4/5 mx-auto h-[100vh] md:h-fit">
+    <div className="flex flex-col gap-4 md:gap-2 bg-white p-4 w-full min-h-screen">
+      <QuickAccess />
       <SubHeader title="New Welding Report" link="/record/welding" />
 
       <div className="mt-4 border border-darkBlueHover p-2 py-4">

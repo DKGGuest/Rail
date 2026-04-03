@@ -5,6 +5,7 @@ import { apiCall } from "../../../utils/CommonFunctions";
 import { useSelector } from "react-redux";
 import CustomDatePicker from "../../../components/DKG_CustomDatePicker";
 import Btn from "../../../components/DKG_Btn";
+import QuickAccess from "../../../components/DKG_QuickAccess";
 import { Button, Form, message } from "antd";
 import {
   CloseCircleOutlined,
@@ -124,7 +125,8 @@ const ViAcceptanceReport = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4 md:gap-2 bg-white p-4 w-full md:w-4/5 mx-auto h-[100vh] md:h-fit">
+    <div className="flex flex-col gap-4 md:gap-2 bg-white p-4 w-full min-h-screen">
+      <QuickAccess />
       <SubHeader title="VI Acceptance Report" link="/record/vi" />
 
       <div className="mt-4 border border-darkBlueHover p-2 py-4">

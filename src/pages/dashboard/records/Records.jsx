@@ -2,6 +2,7 @@ import { EyeOutlined, DatabaseOutlined, DeploymentUnitOutlined, RadarChartOutlin
 import { useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import Tab from '../../../components/DKG_Tab';
+
 import { filterByPermissions } from '../../../utils/permissions';
 
 const recordItemTabs = [
@@ -82,15 +83,12 @@ const Records = () => {
   const renderRecordItemTabs = () =>
     filteredRecords.map(item => {
       return (
-        <div
-          key={item.id}
-          onClick={() => navigate(item.link)}
-          className="flex justify-between items-center border border-darkBlueHover w-full p-2 px-4 gap-4 rounded-lg shadow-lg bg-gray-200 cursor-pointer hover:bg-gray-300 transition-colors"
-        >
-          <span className="records-tab-icon">{item.icon}</span>
-          <span className="font-medium">
-            {item.title}
-          </span>
+        <div key={item.id}>
+          <Tab
+            title={item.title}
+            icon={item.icon}
+            onClick={() => navigate(item.link)}
+          />
         </div>
       )
     });

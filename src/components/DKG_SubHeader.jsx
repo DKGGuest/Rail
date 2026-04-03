@@ -1,16 +1,22 @@
-import React from 'react'
-import {ArrowLeftOutlined} from '@ant-design/icons';
+import React from 'react';
+import { ArrowLeftOutlined } from '@ant-design/icons';
 import { useNavigate } from 'react-router-dom';
-import IconBtn from './DKG_IconBtn';
 
-const SubHeader = ({title, link}) => {
-    const navigate = useNavigate()
+const SubHeader = ({ title, link }) => {
+  const navigate = useNavigate();
+
   return (
-    <header className='shadow-sm py-2'>
-      <IconBtn icon={ArrowLeftOutlined} onClick={()=>navigate(link)} className='mr-4 shadow-none bg-inherit'/>
-      <span className='font-medium !text-xl'>{title}</span>
+    <header className="dkg-subheader">
+      <button
+        className="dkg-subheader-back"
+        onClick={() => navigate(link)}
+        aria-label="Go back"
+      >
+        <ArrowLeftOutlined style={{ fontSize: '13px' }} />
+      </button>
+      <span className="dkg-subheader-title">{title}</span>
     </header>
-  )
-}
+  );
+};
 
-export default SubHeader
+export default SubHeader;

@@ -3,6 +3,7 @@ import {LineChartOutlined, EyeOutlined, ExperimentOutlined, ToolOutlined, Databa
 import FormContainer from '../../../../components/DKG_FormContainer';
 import SubHeader from '../../../../components/DKG_SubHeader';
 import ViOnlineInspection from './ViOnlineInspection';
+import Tab from '../../../../components/DKG_Tab';
 
 const ViIsoMain = () => {
     const viIsoTabs = [
@@ -28,16 +29,17 @@ const ViIsoMain = () => {
   return (
     <FormContainer>
         <SubHeader link="/" />
-        <div className="grid grid-cols-2 gap-2">
-
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {
-            viIsoTabs.map(item => (
-                <div onClick={() => setActiveTab(item.activeTab)} className={`flex justify-between items-center  border border-darkBlueHover w-full p-2 px-4 gap-4 rounded-lg shadow-lg bg-gray-200 cursor-pointer hover:bg-gray-300 ${activeTab === item.activeTab ? 'border-b-2' : ''}`}>
-                <span className="records-tab-icon">{item.icon}</span>
-                <span className="font-medium">
-                  {item.title}
-                </span>
-              </div>
+            viIsoTabs.map((item, index) => (
+                <div key={index}>
+                  <Tab
+                    title={item.title}
+                    icon={item.icon}
+                    onClick={() => setActiveTab(item.activeTab)}
+                    isActive={activeTab === item.activeTab}
+                  />
+                </div>
             ))
         }
         </div>

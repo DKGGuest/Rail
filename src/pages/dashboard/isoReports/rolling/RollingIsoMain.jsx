@@ -10,6 +10,7 @@ import RollingControlIso60E1A1Urm from './RollingControlIso60E1A1Urm';
 import FinishingVerificationRsm from './FinishingVerificationRsm';
 import RollingVerificationIso from './RollingVerificationIso';
 import RollingVerificationIsoUrm from './RollingVerificationIsoUrm';
+import Tab from '../../../../components/DKG_Tab';
 
 const RollingIsoMain = () => {
     const rollingIsoTabs = [
@@ -60,16 +61,18 @@ const RollingIsoMain = () => {
   return (
     <FormContainer>
         <SubHeader link="/" />
-        <div className="grid grid-cols-2 gap-2">
-
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {
-            rollingIsoTabs.map(item => (
-                <div onClick={() => setActiveTab(item.activeTab)} className={`flex justify-between items-center  border border-darkBlueHover w-full p-2 px-4 gap-4 rounded-lg shadow-lg bg-gray-200 cursor-pointer hover:bg-gray-300 ${activeTab === item.activeTab ? 'border-b-2' : ''}`}>
-                <span className="records-tab-icon">{item.icon}</span>
-                <span className="font-medium">
-                  {item.title}
-                </span>
-              </div>
+            rollingIsoTabs.map((item, index) => (
+                <div key={index}>
+                  <Tab
+                    item={item}
+                    title={item.title}
+                    icon={item.icon}
+                    onClick={() => setActiveTab(item.activeTab)}
+                    isActive={activeTab === item.activeTab}
+                  />
+                </div>
             ))
         }
         </div>

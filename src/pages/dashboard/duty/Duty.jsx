@@ -1,25 +1,27 @@
 import {LineChartOutlined, EyeOutlined, ExperimentOutlined, ToolOutlined, DatabaseOutlined, CompassOutlined, DeploymentUnitOutlined, RadarChartOutlined, AuditOutlined, MessageOutlined } from '@ant-design/icons';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { message, Tooltip } from 'antd';
 import { useRef } from 'react';
 import Tab from '../../../components/DKG_Tab';
 import { filterByPermissions } from '../../../utils/permissions';
+
 const dutyItemTabs = [
-  { id: 1, title: 'SMS', icon: <MessageOutlined />, link: '/sms/dutyStart', permission: 'duty-sms', dutyKey: 'smsDuty', blockable: true },
-  { id: 2, title: 'Rolling Stage', icon: <AuditOutlined />, link: '/stage/startDuty', permission: 'duty-rolling', dutyKey: 'rollingDuty', blockable: true },
-  { id: 3, title: 'NDT', icon: <RadarChartOutlined />, link: '/ndt/startDuty', permission: 'duty-ndt', dutyKey: 'ndtDuty', blockable: true },
-  { id: 4, title: 'Testing', icon: <ExperimentOutlined />, link: '/testing/home', permission: 'duty-testing', dutyKey: 'testingDuty', blockable: true },
-  { id: 5, title: 'Visual Inspection', icon: <EyeOutlined />, link: '/visual/startDuty', permission: 'duty-vi', dutyKey: 'viDuty', blockable: true },
-  { id: 6, title: 'Welding Inspection', icon: <DeploymentUnitOutlined />, link: '/welding/startDuty', permission: 'duty-welding', dutyKey: 'weldingDuty', blockable: true },
+  { id: 1, title: 'SMS', icon: <MessageOutlined />, link: '/sms', permission: 'duty-sms', dutyKey: 'smsDuty', blockable: true },
+  { id: 2, title: 'Rolling Stage', icon: <AuditOutlined />, link: '/stage', permission: 'duty-rolling', dutyKey: 'rollingDuty', blockable: true },
+  { id: 3, title: 'NDT', icon: <RadarChartOutlined />, link: '/ndt', permission: 'duty-ndt', dutyKey: 'ndtDuty', blockable: true },
+  { id: 4, title: 'Testing', icon: <ExperimentOutlined />, link: '/testing', permission: 'duty-testing', dutyKey: 'testingDuty', blockable: true },
+  { id: 5, title: 'Visual Inspection', icon: <EyeOutlined />, link: '/visual', permission: 'duty-vi', dutyKey: 'viDuty', blockable: true },
+  { id: 6, title: 'Welding Inspection', icon: <DeploymentUnitOutlined />, link: '/welding', permission: 'duty-welding', dutyKey: 'weldingDuty', blockable: true },
   { id: 7, title: 'Short Rail Inspection', icon: <CompassOutlined />, link: '/srInspection', permission: 'duty-sr-inspection', dutyKey: 'sriDuty', blockable: true },
-  { id: 8, title: 'QCT', icon: <DatabaseOutlined />, link: '/qct/newSampleDeclaration', permission: 'duty-qct', dutyKey: 'qctDuty', blockable: false }, // QCT is independent
-  { id: 9, title: 'Calibration', icon: <ToolOutlined />, link: '/calibration/list', permission: 'duty-calibration', dutyKey: 'calibrationDuty', blockable: false }, // Calibration is independent
-  { id: 10, title: 'Info', icon: <LineChartOutlined />, permission: 'admin' }, // Keep this as admin-only
+  { id: 8, title: 'QCT', icon: <DatabaseOutlined />, link: '/qct', permission: 'duty-qct', dutyKey: 'qctDuty', blockable: false },
+  { id: 9, title: 'Calibration', icon: <ToolOutlined />, link: '/calibration', permission: 'duty-calibration', dutyKey: 'calibrationDuty', blockable: false },
+  { id: 10, title: 'Info', icon: <LineChartOutlined />, permission: 'admin' },
 ]
 
 const Duty = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { userType } = useSelector(state => state.auth);
 
   // Store reference to current notification to replace it
@@ -58,8 +60,6 @@ const Duty = () => {
     }
     return null;
   };
-
-
 
   const activeDuty = getActiveDuty();
 
@@ -108,6 +108,8 @@ const Duty = () => {
 
       // Check if this duty should be blocked (only blockable duties can be blocked)
       const isBlocked = activeDuty && item.dutyKey !== activeDuty.dutyKey && item.blockable;
+      
+      const isPathActive = item.link && location.pathname.startsWith(item.link);
 
       return (
         <div key={item.id}>
@@ -125,7 +127,7 @@ const Duty = () => {
               title={item.title}
               icon={item.icon}
               onClick={() => handleTabClick(item)}
-              isActive={isDutyActive && item.blockable}
+              isActive={(isDutyActive && item.blockable) || isPathActive}
             />
           )}
         </div>

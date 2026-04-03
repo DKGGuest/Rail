@@ -10,6 +10,7 @@ import {
   CloseCircleOutlined,
 } from "@ant-design/icons";
 import FormDropdownItem from "../../../components/DKG_FormDropdownItem";
+import QuickAccess from "../../../components/DKG_QuickAccess";
 
 const shiftList = [
     {
@@ -272,7 +273,8 @@ const SmsRecord = () => {
   };
 
   return (
-    <div className="flex flex-col gap-4 md:gap-2 bg-white p-4 w-full md:w-4/5 mx-auto h-[100vh] md:h-fit">
+    <div className="flex flex-col gap-4 md:gap-2 bg-white p-4 w-full min-h-screen">
+      <QuickAccess />
       <SubHeader title="SMS Summary" link="/record/sms" />
 
       <div className="mt-4 border border-darkBlueHover p-2 py-4">

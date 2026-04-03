@@ -1,62 +1,136 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 import { UpOutlined, DownOutlined } from '@ant-design/icons';
-import { Button } from 'antd';
 import _ from 'lodash';
 
 const capitalizeCamelCase = (str) => {
-  // Convert the camelCase string into an array of words
   const words = _.words(_.camelCase(str));
-
-  // Capitalize each word
   const capitalizedWords = words.map(word => _.capitalize(word));
-
-  // Join the words with a space
   return capitalizedWords.join(' ');
-}
+};
 
-
-
-const GeneralInfo = ({data, children, minimizable = false, defaultMinimized = false}) => {
+const GeneralInfo = ({ data, children, minimizable = false, defaultMinimized = false }) => {
   const [isMinimized, setIsMinimized] = useState(defaultMinimized);
 
-  const toggleMinimize = () => {
-    setIsMinimized(!isMinimized);
-  };
+  const toggleMinimize = () => setIsMinimized(!isMinimized);
 
   return (
-    <div className="border-[#d9d9d9] border rounded-sm relative">
-      {minimizable && (
-        <div className="flex justify-between items-center p-2 bg-gray-50 border-b border-[#d9d9d9]">
-          <span className="font-medium text-gray-700">Shift & Engineers Details</span>
-          <Button
-            type="text"
-            size="small"
-            icon={isMinimized ? <DownOutlined /> : <UpOutlined />}
-            onClick={toggleMinimize}
-            className="flex items-center"
+    <div
+      className="dkg-premium-card"
+      style={{
+        padding: '0',
+        marginBottom: '1rem',
+      }}
+    >
+      {/* Header */}
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          padding: '0.75rem 1.25rem',
+          background: '#ffffff',
+          borderBottom: '1px solid #e2e8f0',
+          cursor: minimizable ? 'pointer' : 'default',
+          borderLeft: `4px solid ${minimizable ? '#21808d' : '#21808d'}`,
+          borderRadius: '12px 12px 0 0',
+          transition: 'all 0.2s ease',
+        }}
+        onMouseEnter={(e) => {
+          if (minimizable) e.currentTarget.style.background = '#f8fafc';
+        }}
+        onMouseLeave={(e) => {
+          if (minimizable) e.currentTarget.style.background = '#ffffff';
+        }}
+        onClick={minimizable ? toggleMinimize : undefined}
+      >
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <div style={{ width: '3px', height: '16px', background: '#21808d', borderRadius: '4px', display: 'none' }} />
+          <span
+            style={{
+              fontSize: '0.8125rem',
+              fontWeight: 800,
+              color: '#13343b',
+              textTransform: 'uppercase',
+              letterSpacing: '0.04em',
+            }}
           >
-            {isMinimized ? 'Show' : 'Hide'}
-          </Button>
+            Shift & Duty Information
+          </span>
         </div>
-      )}
+        {minimizable && (
+          <div style={{ 
+            color: '#21808d', 
+            fontSize: '0.75rem',
+            width: '24px',
+            height: '24px',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            borderRadius: '50%',
+            background: '#21808d10'
+          }}>
+            {isMinimized ? <DownOutlined /> : <UpOutlined />}
+          </div>
+        )}
+      </div>
 
+      {/* Content Area */}
       {!isMinimized && (
-        <div className="grid grid-cols-2 gap-2 p-2">
-          {
-              data && Object.keys(data)
-              .filter(key => key !== 'loading' && key !== 'error')
-              .map((key, index) => {
-                  return (
-                    <h3 key={key}>{capitalizeCamelCase(key)}: {data[key]}</h3>
-                  )
-              })
-          }
-
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '2rem',
+            padding: '1.25rem 1.5rem',
+            backgroundColor: '#ffffff',
+            borderRadius: '0 0 12px 12px',
+          }}
+        >
+          {data && Object.keys(data).length > 0 ? (
+            Object.keys(data)
+              .filter(key => !['loading', 'error'].includes(key))
+              .map((key) => (
+                <div
+                  key={key}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '6px',
+                    minWidth: '120px',
+                  }}
+                >
+                  <span
+                    style={{
+                      fontSize: '0.7rem',
+                      fontWeight: 700,
+                      textTransform: 'uppercase',
+                      color: '#64748b',
+                      letterSpacing: '0.02em',
+                    }}
+                  >
+                    {capitalizeCamelCase(key)}
+                  </span>
+                  <span
+                    style={{
+                      fontSize: '0.9375rem',
+                      fontWeight: 700,
+                      color: '#13343b',
+                    }}
+                  >
+                    {data[key]?.toString() || '—'}
+                  </span>
+                </div>
+              ))
+          ) : (
+            <div style={{ padding: '1rem', color: '#94a3b8', fontStyle: 'italic' }}>
+              Waiting for duty details...
+            </div>
+          )}
           {children}
         </div>
       )}
     </div>
-  )
-}
+  );
+};
 
-export default GeneralInfo
+export default GeneralInfo;

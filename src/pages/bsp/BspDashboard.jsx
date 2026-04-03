@@ -175,19 +175,19 @@ const BspDashboard = () => {
         {status ? (
           <Space direction="vertical" size="small" className="w-full">
             <Row gutter={16}>
-              <Col span={12}>
+              <Col span={24} style={{ marginBottom: '8px' }}>
                 <Statistic
                   title="Last Run"
                   value={formatDate(status.lastRun)}
-                  valueStyle={{ fontSize: '12px' }}
+                  valueStyle={{ fontSize: '12px', whiteSpace: 'nowrap' }}
                   prefix={<ClockCircleOutlined />}
                 />
               </Col>
-              <Col span={12}>
+              <Col span={24}>
                 <Statistic
                   title="Next Run"
                   value={formatDate(status.nextRun)}
-                  valueStyle={{ fontSize: '12px' }}
+                  valueStyle={{ fontSize: '12px', whiteSpace: 'nowrap' }}
                   prefix={<ClockCircleOutlined />}
                 />
               </Col>

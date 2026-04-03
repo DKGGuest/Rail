@@ -32,7 +32,6 @@ import { apiCall } from "../../../../../utils/CommonFunctions";
 import { useSelector } from "react-redux";
 import dayjs from "dayjs";
 import axios from "axios";
-import eslintPluginJsxA11y from "eslint-plugin-jsx-a11y";
 import InspectionDataTable from "../../../../../components/InspectionDataTable";
 
 const currentDate = dayjs();

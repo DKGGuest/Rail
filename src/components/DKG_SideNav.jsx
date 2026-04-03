@@ -846,14 +846,17 @@ const SideNav = ({ collapsed, toggleCollapse }) => {
         >
           {menuItems}
         </Menu>
+        <div className="mt-auto pb-4 px-2 flex justify-center w-full">
+          <IconBtn
+            text={collapsed ? null : "Logout"}
+            icon={LogoutOutlined}
+            className={`!w-full !border-none !shadow-none !bg-transparent hover:!bg-gray-100 ${
+              collapsed ? "flex justify-center" : "flex justify-start !px-4"
+            }`}
+            onClick={() => dispatch(logout())}
+          />
+        </div>
       </Sider>
-      <Divider className="m-0 w-4" />
-      <IconBtn
-        text="Logout"
-        icon={LogoutOutlined}
-        className="bg-offWhite overflow-hidden"
-        onClick={() => dispatch(logout())}
-      />
     </Layout>
   );
 };

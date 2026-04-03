@@ -6,6 +6,7 @@ import { apiCall } from "../../../../utils/CommonFunctions";
 import { useSelector } from "react-redux";
 import TableComponent from '../../../../components/DKG_Table';
 import Btn from '../../../../components/DKG_Btn';
+import QuickAccess from '../../../../components/DKG_QuickAccess';
 
 const cameraNameMap = {
   "40522378": "HT",
@@ -297,7 +298,8 @@ const RailDetails = () => {
     ];
 
   return (
-    <div className="flex flex-col gap-4 md:gap-2 bg-white p-4 w-full md:w-4/5 mx-auto h-[100vh] md:h-fit">
+    <div className="flex flex-col gap-4 md:gap-2 bg-white p-4 w-full min-h-screen">
+      <QuickAccess />
       <SubHeader title="Dimensional Summary" link="/" />
       <TableComponent dataSource={dataSource} columns={columns} bordered/>
 

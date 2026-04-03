@@ -25,6 +25,7 @@ import {
   MessageOutlined,
 } from "@ant-design/icons";
 import { useNavigate } from "react-router-dom";
+import Tab from "../../../components/DKG_Tab";
 
 const IsoReports = () => {
   const navigate = useNavigate();
@@ -112,12 +113,12 @@ const IsoReports = () => {
   const renderRecordItemTabs = () =>
     dutyItemTabs.map((item) => {
       return (
-        <div
-          onClick={() => navigate(item.link)}
-          className="flex justify-between items-center  border border-darkBlueHover w-full p-2 px-4 gap-4 rounded-lg shadow-lg bg-gray-200 cursor-pointer"
-        >
-          <span className="records-tab-icon">{item.icon}</span>
-          <span className="font-medium">{item.title}</span>
+        <div key={item.id}>
+          <Tab
+            title={item.title}
+            icon={item.icon}
+            onClick={() => navigate(item.link)}
+          />
         </div>
       );
     });

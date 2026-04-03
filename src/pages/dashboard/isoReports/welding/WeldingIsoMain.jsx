@@ -8,6 +8,7 @@ import WeldTltIso from './WeldTltIso';
 import WeldingHardnessIso from './WeldingHardnessIso';
 import WeldMacroIso from './WeldMacroIso';
 import WeldMicroIso from './WeldMicroIso';
+import Tab from '../../../../components/DKG_Tab';
 
 const WeldingIsoMain = () => {
     const weldIsoTabs = [
@@ -48,16 +49,17 @@ const WeldingIsoMain = () => {
   return (
     <FormContainer>
         <SubHeader link="/" />
-        <div className="grid grid-cols-2 gap-2">
-
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {
-            weldIsoTabs.map(item => (
-                <div onClick={() => setActiveTab(item.activeTab)} className={`flex justify-between items-center  border border-darkBlueHover w-full p-2 px-4 gap-4 rounded-lg shadow-lg bg-gray-200 cursor-pointer hover:bg-gray-300 ${activeTab === item.activeTab ? 'border-b-2' : ''}`}>
-                <span className="records-tab-icon">{item.icon}</span>
-                <span className="font-medium">
-                  {item.title}
-                </span>
-              </div>
+            weldIsoTabs.map((item, index) => (
+                <div key={index}>
+                  <Tab
+                    title={item.title}
+                    icon={item.icon}
+                    onClick={() => setActiveTab(item.activeTab)}
+                    isActive={activeTab === item.activeTab}
+                  />
+                </div>
             ))
         }
         </div>
