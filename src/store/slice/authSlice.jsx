@@ -1,6 +1,6 @@
 import {createAsyncThunk, createSlice} from '@reduxjs/toolkit'
 import { message } from 'antd'
-import axios from 'axios'
+// import axios from 'axios'
 
 const initialState = {
     token: null,
