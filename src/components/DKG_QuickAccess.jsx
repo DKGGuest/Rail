@@ -3,18 +3,20 @@ import { useSelector } from 'react-redux';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   HomeOutlined, IdcardOutlined, FileTextOutlined,
-  RobotOutlined, LineChartOutlined, ProfileOutlined, SettingOutlined
+  RobotOutlined, LineChartOutlined, ProfileOutlined, SettingOutlined, PieChartOutlined
 } from '@ant-design/icons';
 import { hasPermission } from '../utils/permissions';
+import MainCard from './DKG_MainCard';
 
 const navigationCards = [
   { id: 1, title: 'Home',          icon: <HomeOutlined />,       description: 'Dashboard Overview',   link: '/', color: '#21808d', permission: 'home' },
-  { id: 2, title: 'Duty',          icon: <IdcardOutlined />,     description: 'Manage Duties',         link: '/sms', color: '#3b82f6', permission: 'duty' },
-  { id: 3, title: 'Records',       icon: <FileTextOutlined />,   description: 'View Records',          link: '/record/sms', color: '#f59e0b', permission: 'records' },
-  { id: 4, title: 'AI System',     icon: <RobotOutlined />,      description: 'AI Analysis',           link: '/dashboard/aiSystem', color: '#8b5cf6', permission: 'ai-system' },
-  { id: 5, title: 'Data Analysis', icon: <LineChartOutlined />,  description: 'Analytics Dashboard',   link: '#', color: '#ec4899', permission: 'data-analysis' },
-  { id: 6, title: 'ISO Reports',   icon: <ProfileOutlined />,    description: 'Generate Reports',      link: '/iso/sms', color: '#14b8a6', permission: 'iso-reports' },
-  { id: 7, title: 'Admin',         icon: <SettingOutlined />,    description: 'User Management',       link: '/bsp', color: '#ef4444', permission: 'admin' },
+  { id: 2, title: 'Duty',          icon: <IdcardOutlined />,     description: 'Manage Duties',         link: '/duty', color: '#3b82f6', hasBackground: true, permission: 'duty' },
+  { id: 3, title: 'Records',       icon: <FileTextOutlined />,   description: 'View Records',          link: '/records', color: '#f59e0b', count: 1, permission: 'records' },
+  { id: 4, title: 'AI System',     icon: <RobotOutlined />,      description: 'AI Analysis',           link: '/ai-system', color: '#8b5cf6', permission: 'ai-system' },
+  { id: 5, title: 'Data Analysis', icon: <LineChartOutlined />,  description: 'Analytics Dashboard',   link: '/data-analysis', color: '#ec4899', count: 0, permission: 'data-analysis' },
+  { id: 6, title: 'ISO Reports',   icon: <ProfileOutlined />,    description: 'Generate Reports',      link: '/iso-reports', color: '#14b8a6', count: 4, permission: 'iso-reports' },
+  { id: 7, title: 'BSP Dashboard', icon: <PieChartOutlined />,       description: 'BSP Monitoring',        link: '/bsp',         color: '#21808d', permission: 'bsp', hasBackground: true },
+  { id: 8, title: 'Admin',         icon: <SettingOutlined />,    description: 'User Management',       link: '/admin',       color: '#ef4444', hasBackground: true, permission: 'admin' },
 ];
 
 const QuickAccess = () => {
@@ -39,39 +41,38 @@ const QuickAccess = () => {
                     Quick Access
                 </span>
             </div>
-            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
-                {accessibleCards.map(card => {
-                    const getPathSegment = (path) => path.split('/').filter(Boolean)[0];
-                    const currentSegment = getPathSegment(location.pathname);
-                    const cardSegment = getPathSegment(card.link);
-                    
-                    const isActive = card.link !== '#' && (
-                        (card.link === '/' && location.pathname === '/') ||
-                        (cardSegment && currentSegment === cardSegment)
-                    );
+            <div style={{
+                background: 'white',
+                borderRadius: '12px',
+                padding: '20px',
+                border: '1px solid #e2e8f0',
+                boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+            }}>
+                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+                    {accessibleCards.map(card => {
+                        const getPathSegment = (path) => path.split('/').filter(Boolean)[0];
+                        const currentSegment = getPathSegment(location.pathname);
+                        const cardSegment = getPathSegment(card.link);
+                        
+                        const isActive = card.link !== '#' && (
+                            (card.link === '/' && location.pathname === '/') ||
+                            (cardSegment && currentSegment === cardSegment)
+                        );
 
-                    return (
-                        <div
-                            key={card.id}
-                            onClick={() => navigate(card.link)}
-                            className={`dkg-premium-card flex flex-col items-center justify-center p-3 cursor-pointer text-center min-h-[90px] transition-all duration-300 ${isActive ? 'active-premium' : ''}`}
-                            style={{ 
-                                background: isActive ? '#f0f9ff' : '#ffffff', 
-                                border: isActive ? '' : '1.2px solid #e5e7eb',
-                            }}
-                        >
-                            <div
-                                className="w-10 h-10 rounded-lg flex items-center justify-center mb-2"
-                                style={{ background: isActive ? `${card.color}20` : `${card.color}14` }}
-                            >
-                                {React.cloneElement(card.icon, { style: { fontSize: '20px', color: card.color } })}
-                            </div>
-                            <span className={`text-xs font-bold truncate w-full px-1 ${isActive ? 'text-primary' : 'text-darkBlue'}`}>
-                                {card.title}
-                            </span>
-                        </div>
-                    );
-                })}
+                        return (
+                            <MainCard
+                                key={card.id}
+                                title={card.title}
+                                subtitle={card.description}
+                                count={card.count}
+                                icon={React.cloneElement(card.icon, { style: { fontSize: '20px', color: card.hasBackground ? '#fff' : card.color } })}
+                                isActive={isActive}
+                                hasBackground={card.hasBackground}
+                                onClick={() => navigate(card.link)}
+                            />
+                        );
+                    })}
+                </div>
             </div>
         </div>
     );

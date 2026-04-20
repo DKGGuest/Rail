@@ -1,4 +1,4 @@
-import { Divider, Layout, Menu, message } from "antd";
+import { Layout, Menu, message } from "antd";
 import Sider from "antd/es/layout/Sider";
 import React, { useContext, useRef } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
@@ -8,6 +8,7 @@ import {
   RadarChartOutlined,
   BarChartOutlined,
   FilePdfOutlined,
+  PieChartOutlined,
   BuildOutlined,
   BranchesOutlined,
   CompassOutlined,
@@ -72,7 +73,7 @@ const items = [
   },
   {
     key: "30",
-    icon: <HomeOutlined />,
+    icon: <PieChartOutlined />,
     label: "BSP Dashboard",
     path: "/bsp",
     permission: "bsp",

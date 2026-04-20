@@ -16,6 +16,26 @@ export const apiCall = async (method, url, token, payload = null, signal = null)
     config.signal = signal;
   }
 
+  // MOCK SMS APIs for frontend review
+  if (url.includes('/sms/')) {
+    console.log("Mocking SMS API:", method, url, payload);
+    return {
+      data: {
+        responseStatus: { statusCode: 1, message: "Mock Success" },
+        responseData: {
+            heatDtlList: [],
+            lecoClbList: [],
+            records: [],
+            isDiverted: false,
+            dutyId: "dummy_duty_123",
+            date: "20/04/2026",
+            startTime: "08:00",
+            ...(payload || {})
+        }
+      }
+    };
+  }
+
   try {
     let response;
 

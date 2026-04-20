@@ -51,7 +51,151 @@
   --neutral-500: #64748b;
   --neutral-600: #475569;
   --neutral-700: #334155;
+
+  /* Form Design System */
+  --input-height: 48px;
+  --input-radius: 12px;
+  --input-font-size: 14px;
+  --label-font-size: 13px;
+  --label-weight: 600;
+  --label-color: #64748b;
 }
+
+/* ============================================================
+   SLEEPER VENDOR DESIGN UTILITIES
+   ============================================================ */
+.form-section-card {
+  background: #ffffff;
+  padding: 32px;
+  border-radius: 20px;
+  border: 1px solid #f1f5f9;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.03);
+  margin-bottom: 32px;
+  width: 100%;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+  margin-bottom: 32px;
+  width: 100%;
+}
+
+.summary-card {
+  background: white;
+  padding: 20px;
+  border-radius: 16px;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: var(--primary-color);
+  opacity: 0.8;
+}
+
+.summary-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px -5px rgba(0, 0, 0, 0.08);
+  border-color: var(--primary-color);
+}
+
+.summary-card .label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.summary-card .value {
+  font-size: 28px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+  font-family: var(--font-secondary);
+}
+
+.step-indicator-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid #f1f5f9;
+}
+
+.step-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  background: rgba(33, 128, 141, 0.1);
+  color: var(--primary-color);
+  border: 1px solid rgba(33, 128, 141, 0.2);
+}
+
+.row-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+@media (max-width: 1024px) {
+  .row-grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .row-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dkg-section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.dkg-section-header::before {
+  content: '';
+  width: 4px;
+  height: 24px;
+  background: var(--primary-color);
+  border-radius: 10px;
+}
+
+.dkg-section-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
 
 /* ============================================================
    BASE RESET
@@ -281,12 +425,11 @@ header.bg-darkBlue h1 {
    ANT DESIGN — FORM ELEMENTS
    ============================================================ */
 label,
-.ant-form-item-label>label {
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  color: #334155 !important;
+.ant-form-item-label > label {
+  font-size: var(--label-font-size) !important;
+  font-weight: var(--label-weight) !important;
+  color: var(--label-color) !important;
   font-family: var(--font-primary) !important;
-  height: auto !important;
 }
 
 .ant-input,
@@ -295,27 +438,27 @@ label,
 .ant-select-selector,
 .ant-picker {
   border: 1px solid var(--neutral-300) !important;
-  border-radius: 6px !important;
-  font-size: var(--fs-md) !important;
+  border-radius: var(--input-radius) !important;
+  font-size: var(--input-font-size) !important;
   background: #ffffff !important;
   color: var(--text-main) !important;
   font-family: var(--font-primary) !important;
   transition: all 0.2s !important;
   box-shadow: none !important;
+  height: var(--input-height) !important;
 }
 
 .ant-input,
 .ant-input-number-input,
 .ant-picker {
-  height: 38px !important;
-  padding: 0 12px !important;
-  line-height: 38px !important;
+  padding: 0 16px !important;
+  line-height: var(--input-height) !important;
 }
 
 .ant-input-affix-wrapper {
-  padding: 0 11px !important;
-  height: 38px !important;
+  padding: 0 15px !important;
 }
+
 
 .ant-input-affix-wrapper .ant-input {
   height: 36px !important;
@@ -471,36 +614,36 @@ textarea.ant-input {
 
 /* PRIMARY button */
 .ant-btn-primary {
-  background: var(--primary-color) !important;
+  background: linear-gradient(135deg, var(--primary-color), #2d6a74) !important;
   color: #ffffff !important;
   border: none !important;
-  border-radius: 6px !important;
-  font-weight: 500 !important;
-  font-size: 14px !important;
-  letter-spacing: 0.3px !important;
-  height: 40px !important;
-  padding: 0 1.5rem !important;
+  border-radius: 12px !important;
+  font-weight: 700 !important;
+  font-size: 15px !important;
+  height: 48px !important;
+  padding: 0 2rem !important;
   font-family: var(--font-primary) !important;
-  box-shadow: 0 2px 4px rgba(33, 128, 141, 0.15) !important;
+  box-shadow: 0 4px 6px rgba(33, 128, 141, 0.2) !important;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 6px !important;
-  transition: all 0.2s ease !important;
+  gap: 10px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 .ant-btn-primary:hover,
 .ant-btn-primary:focus {
   background: var(--primary-hover) !important;
-  transform: translateY(-1px) !important;
-  box-shadow: 0 4px 8px rgba(33, 128, 141, 0.25) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 15px rgba(33, 128, 141, 0.3) !important;
+  filter: brightness(1.1) !important;
 }
 
 .ant-btn-primary:active {
   transform: translateY(0) !important;
-  background: #0f3442 !important;
   box-shadow: none !important;
 }
+
 
 .ant-btn-primary[disabled],
 .ant-btn-primary.ant-btn-disabled {
@@ -998,47 +1141,52 @@ textarea.ant-input {
 }
 
 /* ============================================================
-   SUBHEADER
+   SUBHEADER - Exact Parity with Image 1
    ============================================================ */
 .dkg-subheader {
   background: #ffffff;
-  border-bottom: 1px solid var(--border-color);
-  padding: 0.875rem 1.5rem;
+  border-bottom: 1.5px solid #f1f5f9;
+  padding: 12px 24px;
   display: flex;
   align-items: center;
-  gap: 0.875rem;
+  gap: 16px;
   font-family: var(--font-primary);
   flex-shrink: 0;
+  min-height: 64px;
 }
 
 .dkg-subheader-back {
-  background: transparent;
-  border: 1px solid var(--neutral-200);
-  border-radius: 8px;
-  width: 34px;
-  height: 34px;
+  background: #ffffff;
+  border: 1.2px solid #e2e8f0;
+  border-radius: 10px;
+  width: 38px;
+  height: 38px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: var(--text-muted);
-  transition: all 0.2s;
+  color: #64748b;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   flex-shrink: 0;
   outline: none;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
 .dkg-subheader-back:hover {
-  border-color: var(--primary-color);
-  color: var(--primary-color);
-  background: rgba(33, 128, 141, 0.06);
+  border-color: var(--teal-primary);
+  color: var(--teal-primary);
+  background: var(--teal-light);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
 }
 
 .dkg-subheader-title {
-  font-size: var(--fs-lg);
-  font-weight: 700;
-  color: var(--text-main);
-  letter-spacing: -0.01em;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: #1e293b;
+  letter-spacing: -0.015em;
 }
+
 
 /* ============================================================
    FORM CONTAINER (Aggressive Full-Width Reset)
@@ -1371,4 +1519,119 @@ table * {
 .ant-typography h2,
 .ant-typography h3 {
   font-family: var(--font-primary) !important;
+}
+
+/* ============================================================
+   SLEEPER VENDOR PREMIUM DESIGN REPLICATION
+   ============================================================ */
+
+:root {
+  --teal-primary: #42818c;
+  --teal-light: #f0f9fa;
+  --blue-primary: #3b82f6;
+  --blue-light: #f0f7ff;
+}
+
+/* Sub-Card (Pill-shaped) - Vertical Centered Stack (Plant Profile Parity) */
+.ie-tab-card {
+  background: #f8fafc;
+  border: 1.2px solid #cbd5e1;
+  border-radius: 28px !important; /* Softer radius matching Plant Profile image */
+  padding: 16px 24px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  flex-direction: column; /* Vertical Stack */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  min-width: 190px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+  position: relative;
+  overflow: hidden;
+}
+
+.ie-tab-card:hover {
+  border-color: var(--teal-primary);
+  background: var(--teal-light); /* Standardized light teal hover */
+  transform: translateY(-3px);
+  box-shadow: 0 10px 15px -3px rgba(66, 129, 140, 0.12);
+}
+
+.ie-tab-card.active {
+  background: #f0f9fa !important; /* Perfect Image 2 Background */
+  border: 2px solid #42818c !important; /* Strong Teal Border */
+  box-shadow: 0 12px 24px -5px rgba(66, 129, 140, 0.2);
+  transform: translateY(-3px);
+}
+
+.ie-tab-card .duty-tab-icon {
+  font-size: 22px;
+  color: #64748b;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.ie-tab-card.active .duty-tab-icon {
+  color: #42818c !important; /* Sync with highlight */
+}
+
+.ie-tab-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #42818c; /* Standardized to teal as per reference */
+  letter-spacing: -0.015em;
+  transition: all 0.2s ease;
+  line-height: 1.2;
+}
+
+.ie-tab-card.active .ie-tab-title {
+  color: #42818c !important; /* Sync with highlight */
+  font-weight: 800;
+}
+
+.ie-tab-subtitle {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b; /* Grey subtitle */
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.ie-tab-card.active .ie-tab-subtitle {
+  color: #42818c !important; /* Subtitle also highlights in teal */
+  opacity: 0.85;
+}
+
+
+
+
+
+/* Main-Card (Rectangular) */
+.dkg-main-card {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px !important;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 85px;
+  width: 100%;
+}
+
+.dkg-main-card:hover {
+  border-color: var(--blue-primary);
+}
+
+.dkg-main-card.active {
+  background: var(--blue-light) !important;
+  border: 1px solid var(--blue-primary) !important;
+  box-shadow: 0 0 0 1px var(--blue-primary);
 }

@@ -51,8 +51,17 @@ export const login = createAsyncThunk(
     'auth/login',
     async (formData) => {
         try{
-            const {data} = await axios.post("/login", formData);
-            return data?.responseData;
+            // MOCK LOGIN FOR FRONTEND REVIEW
+            // const {data} = await axios.post("/login", formData);
+            // return data?.responseData;
+            return {
+                token: "dummy_token_12345",
+                firstName: "Client",
+                lastName: "Review",
+                userId: formData?.userId || "dummyUser",
+                employeeId: "12345",
+                userType: "MAIN_ADMIN"
+            };
         }
         catch(error){
             message.error("Error logging.")

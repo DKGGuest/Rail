@@ -1,9 +1,9 @@
 import React, { useContext } from 'react';
 import { useSelector } from 'react-redux';
-import { Input } from 'antd';
+import { useNavigate, useLocation } from 'react-router-dom';
 import {
   HomeOutlined, IdcardOutlined, FileTextOutlined,
-  RobotOutlined, LineChartOutlined, ProfileOutlined, UserOutlined, SettingOutlined
+  RobotOutlined, LineChartOutlined, ProfileOutlined, SettingOutlined, PieChartOutlined
 } from '@ant-design/icons';
 import Home from './home/Home';
 import Duty from './duty/Duty';
@@ -14,41 +14,31 @@ import IsoReports from './isoReports/IsoReports';
 import Admin from './admin/Admin';
 import { ActiveTabContext } from '../../context/dashboardActiveTabContext';
 import { hasPermission } from '../../utils/permissions';
+import MainCard from '../../components/DKG_MainCard';
 
 
 
 const navigationCards = [
   { id: 1, title: 'Home',          icon: <HomeOutlined />,       description: 'Dashboard Overview',   tabId: 1, color: '#21808d' },
-  { id: 2, title: 'Duty',          icon: <IdcardOutlined />,     description: 'Manage Duties',         tabId: 2, color: '#3b82f6' },
-  { id: 3, title: 'Records',       icon: <FileTextOutlined />,   description: 'View Records',          tabId: 3, color: '#f59e0b' },
+  { id: 2, title: 'Duty',          icon: <IdcardOutlined />,     description: 'Manage Duties',         tabId: 2, color: '#3b82f6', hasBackground: true },
+  { id: 3, title: 'Records',       icon: <FileTextOutlined />,   description: 'View Records',          tabId: 3, color: '#f59e0b', count: 1 },
   { id: 4, title: 'AI System',     icon: <RobotOutlined />,      description: 'AI Analysis',           tabId: 4, color: '#8b5cf6' },
-  { id: 5, title: 'Data Analysis', icon: <LineChartOutlined />,  description: 'Analytics Dashboard',   tabId: 5, color: '#ec4899' },
-  { id: 6, title: 'ISO Reports',   icon: <ProfileOutlined />,    description: 'Generate Reports',      tabId: 6, color: '#14b8a6' },
-  { id: 7, title: 'Admin',         icon: <SettingOutlined />,    description: 'User Management',       tabId: 7, color: '#ef4444' },
-];
-
-const dashboardTabItems = [
-  { id: 1, title: 'Home', icon: <HomeOutlined />, permission: 'home' },
-  { id: 2, title: 'Duty', icon: <IdcardOutlined />, permission: 'duty' },
-  { id: 3, title: 'Records', icon: <FileTextOutlined />, permission: 'records' },
-  { id: 4, title: 'AI System', icon: <RobotOutlined />, permission: 'ai-system' },
-  { id: 5, title: 'Data Analysis', icon: <LineChartOutlined />, permission: 'data-analysis' },
-  { id: 6, title: 'ISO Reports', icon: <ProfileOutlined />, permission: 'iso-reports' },
-  { id: 7, title: 'Admin', icon: <UserOutlined />, permission: 'admin' },
+  { id: 5, title: 'Data Analysis', icon: <LineChartOutlined />,  description: 'Analytics Dashboard',   tabId: 5, color: '#ec4899', count: 0 },
+  { id: 6, title: 'ISO Reports',   icon: <ProfileOutlined />,    description: 'Generate Reports',      tabId: 6, color: '#14b8a6', count: 4 },
+  { id: 7, title: 'BSP Dashboard', icon: <PieChartOutlined />,       description: 'BSP Monitoring',        tabId: 8, color: '#21808d', link: '/bsp', hasBackground: true },
+  { id: 8, title: 'Admin',         icon: <SettingOutlined />,    description: 'User Management',       tabId: 7, color: '#ef4444', hasBackground: true },
 ];
 
 const Dashboard = () => {
   const { activeTab, setActiveTab } = useContext(ActiveTabContext);
   const { userType } = useSelector(state => state.auth);
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  const getAccessibleTabs = () => {
-    if (!userType) return [];
-    return dashboardTabItems.filter(item => hasPermission(userType, item.permission));
-  };
 
   const getAccessibleCards = () => {
     if (!userType) return [];
-    const cardPermissions = { 1:'home', 2:'duty', 3:'records', 4:'ai-system', 5:'data-analysis', 6:'iso-reports', 7:'admin' };
+    const cardPermissions = { 1:'home', 2:'duty', 3:'records', 4:'ai-system', 5:'data-analysis', 6:'iso-reports', 7:'bsp', 8:'admin' };
     return navigationCards.filter(card => hasPermission(userType, cardPermissions[card.id]));
   };
 
@@ -90,55 +80,44 @@ const Dashboard = () => {
               Quick Access
             </span>
           </div>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '1.25rem',
-            }}
-          >
-            {getAccessibleCards().map(card => {
-              const isActive = activeTab === card.tabId;
-              return (
-                <div
-                  key={card.id}
-                  onClick={() => handleCardClick(card.tabId)}
-                  className={`dkg-premium-card ${isActive ? 'active-premium' : ''}`}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '1.25rem',
-                    padding: '1.5rem 1.75rem',
-                    cursor: 'pointer',
-                    textAlign: 'left',
-                    minHeight: '100px',
-                    backgroundColor: isActive ? '#f0f9ff' : '#ffffff',
-                    borderRadius: '12px',
-                    border: isActive ? '' : '1px solid #e5e7eb',
-                    transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: '52px', height: '52px', borderRadius: '12px',
-                      background: isActive ? `${card.color}20` : `${card.color}14`,
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      flexShrink: 0,
+          <div style={{
+            background: 'white',
+            borderRadius: '12px',
+            padding: '20px',
+            border: '1px solid #e2e8f0',
+            boxShadow: '0 1px 2px rgba(0,0,0,0.05)'
+          }}>
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(5, 1fr)',
+                gap: '10px',
+              }}
+            >
+              {getAccessibleCards().map(card => {
+                const isActive = card.link 
+                  ? location.pathname === card.link 
+                  : activeTab === card.tabId;
+                return (
+                  <MainCard
+                    key={card.id}
+                    title={card.title}
+                    subtitle={card.description}
+                    count={card.count}
+                    icon={React.cloneElement(card.icon, { style: { fontSize: '20px', color: card.hasBackground ? '#fff' : card.color } })}
+                    isActive={isActive}
+                    hasBackground={card.hasBackground}
+                    onClick={() => {
+                        if (card.link) {
+                            navigate(card.link);
+                        } else {
+                            handleCardClick(card.tabId);
+                        }
                     }}
-                  >
-                    {React.cloneElement(card.icon, { style: { fontSize: '26px', color: card.color } })}
-                  </div>
-                  <div style={{ flexGrow: 1 }}>
-                    <div style={{ fontSize: '1rem', fontWeight: 700, color: isActive ? card.color : '#13343b', marginBottom: '0.25rem' }}>
-                      {card.title}
-                    </div>
-                    <div style={{ fontSize: '0.75rem', color: isActive ? '#3b82f6' : '#626c71', lineHeight: 1.4 }}>
-                      {card.description}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
+                  />
+                );
+              })}
+            </div>
           </div>
         </div>
       )}
